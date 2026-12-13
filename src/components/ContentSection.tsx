@@ -1,0 +1,6 @@
+import React from 'react';
+import type { Language, GalleryItem, SiteConfig, OffersData, MenuCategory } from '../types';
+import type { Translations } from '../data/translations';
+export type ExtraSection={id:string;titleAr:string;titleEn:string;bodyAr:string;bodyEn:string;image:string;visible:boolean};
+export type SiteContent={seo:{titleAr:string;titleEn:string;descriptionAr:string;descriptionEn:string};menuPdfUrl:string;config:SiteConfig;offers:OffersData;categories:MenuCategory[];translations:Record<Language,Translations>;gallery:GalleryItem[];heroSlides:{src:string;altAr:string;altEn:string}[];heroPoster:string;videos:Record<string,string>;showcaseMedia:Record<string,string>;extraSections:ExtraSection[]};
+export function ContentSection({lang,sections}:{lang:Language;sections:ExtraSection[]}){return <>{sections.filter(x=>x.visible).map(s=><section key={s.id} className="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-8 items-center"><div><h2 className="text-3xl font-semibold text-[#102C25] mb-4">{lang==='ar'?s.titleAr:s.titleEn}</h2><p className="whitespace-pre-line leading-relaxed">{lang==='ar'?s.bodyAr:s.bodyEn}</p></div>{s.image&&<img loading="lazy" decoding="async" className="rounded-xl w-full object-cover" src={s.image} alt={lang==='ar'?s.titleAr:s.titleEn}/>}</section>)}</>}
